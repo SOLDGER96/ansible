@@ -1,0 +1,10 @@
+- name: Cronjob creation
+  hosts: all
+  tasks:
+    - name: Cronjob
+      cron:
+        name: CronJob
+        user: devops 
+        job: 'logger "EX294 in progress"'
+        minute: "*/1"
+        state: present

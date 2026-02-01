@@ -1,0 +1,6 @@
+HOSTNAME=hostname
+IP_ADDRESS=ip address
+BIOS_VERSION=bios version
+MEMORY=total memory
+SDB_SIZE=sdbSize
+CPU=cpu

@@ -1,0 +1,7 @@
+- name: Copy hwreport file (pre-requisite)
+  hosts: all
+  tasks:
+    - name: Copy file to all servers
+      copy:
+        src: hwreport.empty
+        dest: /root/hwreport.txt

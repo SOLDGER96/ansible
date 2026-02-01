@@ -1,0 +1,17 @@
+- name: Q.3 Installation of Important Packages
+  hosts: all
+  tasks:
+    - name: Package installation
+      yum:
+        name: "{{ item }}"
+        state: present
+      loop:
+        - php
+        - mariadb  
+    - name: upadate all packages
+      yum:
+        name: "*"
+        state: latest
+
+
+        

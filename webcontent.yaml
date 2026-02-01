@@ -1,0 +1,22 @@
+- name: Create a link
+  hosts: all
+  tasks:
+    - name: Create Directory
+      file:
+        path: /webdev
+        state: directory
+        mode: '2775'
+        setype: httpd_sys_content_t
+        group: apache
+
+    - name: Copy content
+      copy:
+        content: "Development"
+        dest: /webdev/index.html
+        setype: httpd_sys_content_t
+
+    - name: Link the file
+      file:
+        src: /webdev
+        dest: /var/www/html/webdev
+        state: link

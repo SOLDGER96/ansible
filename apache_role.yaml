@@ -1,0 +1,4 @@
+- name: Deploy apache
+  hosts: servera
+  roles:
+      - apache

@@ -1,0 +1,9 @@
+---
+- name: Generate host information
+  hosts: all
+  tasks:
+    - name: Copy template to manage node
+      template:
+        src: hosts.j2
+        dest: /etc/hosts
+      when: inventory_hostname in groups['dev']

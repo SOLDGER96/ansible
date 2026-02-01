@@ -1,0 +1,49 @@
+- name: Get all Server information in text file
+  hosts: all
+  tasks:
+    - name: copy file
+      copy:
+        src: hwreport.empty
+        dest: /root/hwreport.txt
+
+    - name: For HOSTNAME
+      lineinfile:
+        path: /root/hwreport.txt
+        regexp: "^HOSTNAME="
+        line: "HOSTNAME={{ ansible_hostname | default('NONE') }}"
+        state: present
+
+    - name: For ip addr
+      lineinfile:
+        path: /root/hwreport.txt
+        regexp: "^IP_ADD"
+        line: "IP_ADDRESS={{ ansible_default_ipv4.address | default('NONE') }}"
+        state: present
+
+    - name: For memory
+      lineinfile:
+        path: /root/hwreport.txt
+        regexp: "^MEMORY="
+        line: "MEMORY={{ ansible_memtotal_mb | default('none') }}"
+        state: present
+
+    - name: For BIOS version
+      lineinfile:
+        path: /root/hwreport.txt
+        regexp: "^BIOS_VERSION="
+        line: "BIOS_VERSION={{ ansible_bios_version | default('NONE') }}"
+        state: present
+
+    - name: for sdb Size
+      lineinfile:
+        path: /root/hwreport.txt
+        regexp: "^SDB_SIZE"
+        line: "SDB_SIZE={{ ansible_devices.sda.size | default('NONE') }}"
+        state: present
+   
+    - name: for CPU info
+      lineinfile:
+        path: /root/hwreport.txt
+        regexp: "^CPU"
+        line: "CPU={{ ansible_processor | default('NONE') }}"
+        state: present

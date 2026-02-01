@@ -1,0 +1,10 @@
+---
+- name: Example with multiple servers
+  hosts: all
+  vars:
+    timesync_ntp_servers:
+      - hostname: 192.168.117.129
+        iburst: true
+    timesync_ntp_provider: chrony
+  roles:
+    - rhel-system-roles.timesync

@@ -1,0 +1,12 @@
+- user:
+    - name: sakshi
+      job: developer
+
+    - name: swaroop
+      job: manager
+
+    - name: ayu
+      job: developer
+
+    - name: bittu
+      job: manager

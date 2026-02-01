@@ -1,0 +1,29 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for apache
+- name: install required package
+  yum:
+    name:
+      - httpd
+      - firewalld
+    state: present
+
+- name: Start httpd
+  service:
+    name: "{{ item }}"
+    state: started
+  loop:
+    - httpd
+    - firewalld
+
+- name: Add http to firewall rule
+  firewalld:
+    service: http
+    state: enabled
+    permanent: yes
+    immediate: yes
+
+- name: Copy template
+  template:
+    src: /home/student/ansible/roles/apache/templates/template.j2
+    dest: /var/www/html/index.html

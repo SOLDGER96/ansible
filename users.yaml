@@ -1,0 +1,37 @@
+- name: Create Groups and Add users form provided file
+  hosts: dev, test
+  vars_files:
+    - users_list.yaml
+    - locker.yaml
+  tasks:
+
+    - name: create opsdev group
+      group:
+        name: opsdev
+        state: present
+      
+    - name: create grp opsmgr
+      group:
+        name: opsmgr
+        state: present
+      when: inventory_hostname in groups['test']
+
+    - name: Create User having job -> developer
+      user:
+        name: "{{ item.name }}"
+        group: opsdev
+        state: present
+        password: "{{ dev_pass | password_hash('sha512') }}"
+      loop: "{{ user }}"
+      when: item.job == "developer" 
+
+    - name: Create User having job -> manager
+      user:
+        name: "{{ item.name }}"
+        group: opsmgr
+        state: present
+        password: "{{ mgr_pass | password_hash('sha512') }}"
+      loop: "{{ user }}"
+      when:
+        - item.job == "manager" 
+        - inventory_hostname in groups['test']     

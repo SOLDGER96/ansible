@@ -1,0 +1,6 @@
+- name: Enabling selinux
+  hosts: all
+  vars:
+    selinux_state: enforcing
+  roles:
+    - /usr/share/ansible/roles/rhel-system-roles.selinux

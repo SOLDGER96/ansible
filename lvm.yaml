@@ -1,0 +1,36 @@
+- name: Creating lvm
+  hosts: all
+  tasks:
+    - name: Fetching Details
+      block:
+        - name: Check if vg 'research' exist
+          debug:
+            msg: "VG research do not exist"
+          when: "'research' not in ansible_lvm.vgs"
+
+        - name: Creating 1200m lv
+          lvol:
+            vg: research
+            lv: data
+            size: 1200m
+          when: "'research' in ansible_lvm.vgs"
+
+      rescue:
+        - name: 1200m not available
+          debug:
+            msg: "Could not create lv of 1200m size" 
+          when: "'research' in ansible_lvm.vgs"
+
+        - name: Create 800m instead
+          lvol:
+            vg: research
+            lv: data
+            size: 800m
+          when: "'research' in ansible_lvm.vgs"
+
+      always:
+          - name: Fortmat filesystem
+            filesystem:
+              fstype: ext4
+              dev: /dev/research/data
+            when: "'research' in ansible_lvm.vgs"      
